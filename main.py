@@ -66,6 +66,8 @@ def game_loop(high_score):
                     shot.kill()
                     asteroid.split()
                     score += 1
+                    # The asteroid is gone, so no other shot can hit it this frame.
+                    break
 
         screen.fill((46, 52, 64))
 
@@ -89,7 +91,7 @@ def game_loop(high_score):
 def main():
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-    pygame.display.set_caption("")
+    pygame.display.set_caption("Asteroids")
 
     clock = pygame.time.Clock()
     font = pygame.font.Font(None, 48)
